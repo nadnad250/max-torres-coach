@@ -1,0 +1,1532 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>MAX TORRES — Coach sportif personnel · Paris</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Coaching sportif personnalisé à Paris. Performance, transformation, force, mobilité. Résultats mesurés en 12 semaines.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+
+<style>
+/* ───────── tokens ───────── */
+:root{
+  --bg:#0A0A0A;
+  --bg-2:#111111;
+  --card:#161616;
+  --fg:#FFFFFF;
+  --fg-soft:rgba(255,255,255,.72);
+  --fg-muted:rgba(255,255,255,.5);
+  --hairline:rgba(255,255,255,.10);
+  --hairline-2:rgba(255,255,255,.18);
+  --accent:#F97316;
+  --accent-2:#FBBF24;
+  --accent-deep:#EA580C;
+  --accent-ink:#FFFFFF;
+  --accent-grad:linear-gradient(135deg, #FF6B35 0%, #F97316 45%, #FBBF24 100%);
+  --accent-grad-soft:linear-gradient(135deg, rgba(255,107,53,.18) 0%, rgba(251,191,36,.10) 100%);
+  --grain-opacity:.05;
+
+  --display:'Anton', 'Bebas Neue', Impact, sans-serif;
+  --body:'Manrope', system-ui, -apple-system, sans-serif;
+  --mono:'Space Grotesk', ui-monospace, monospace;
+
+  --max:1440px;
+  --pad-x:clamp(20px, 4vw, 64px);
+  --section-pad-y:clamp(96px, 12vw, 180px);
+}
+[data-theme="light"]{
+  --bg:#FAFAF7;
+  --bg-2:#F2F1EC;
+  --card:#FFFFFF;
+  --fg:#111111;
+  --fg-soft:rgba(17,17,17,.72);
+  --fg-muted:rgba(17,17,17,.55);
+  --hairline:rgba(17,17,17,.10);
+  --hairline-2:rgba(17,17,17,.20);
+  --grain-opacity:.035;
+}
+[data-accent="yellow"]{
+  --accent:#D4FF00;
+  --accent-2:#A7F432;
+  --accent-deep:#9BCE00;
+  --accent-ink:#0A0A0A;
+  --accent-grad:linear-gradient(135deg, #D4FF00 0%, #A7F432 100%);
+  --accent-grad-soft:linear-gradient(135deg, rgba(212,255,0,.18) 0%, rgba(167,244,50,.10) 100%);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+/* ───────── custom cursor + scroll progress ───────── */
+@media (hover:hover) and (pointer:fine){
+  body{cursor:none}
+  a,button,input,select,textarea,.program,.tcard,.faq-q,.tier{cursor:none}
+}
+.cursor{
+  position:fixed;top:0;left:0;width:10px;height:10px;border-radius:99px;
+  background:var(--accent);pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .25s cubic-bezier(.2,.7,.1,1), height .25s cubic-bezier(.2,.7,.1,1), background .2s, mix-blend-mode .2s, opacity .2s;
+  mix-blend-mode:difference;
+  will-change:transform;
+}
+.cursor.hover{width:48px;height:48px;background:var(--accent);mix-blend-mode:normal;opacity:.85}
+.cursor.text{width:4px;height:24px;border-radius:2px}
+.cursor-ring{
+  position:fixed;top:0;left:0;width:36px;height:36px;border-radius:99px;
+  border:1px solid var(--accent);pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:opacity .2s, border-color .2s;
+  opacity:.35;
+}
+@media (hover:none),(pointer:coarse){ .cursor,.cursor-ring{display:none} }
+
+.scroll-prog{
+  position:fixed;top:0;left:0;right:0;height:2px;z-index:9000;
+  background:transparent;pointer-events:none;
+}
+.scroll-prog .bar{
+  height:100%;background:var(--accent-grad);width:0%;
+  box-shadow:0 0 14px color-mix(in oklab, var(--accent) 65%, transparent);
+}
+
+/* page corner HUD */
+.hud{
+  position:fixed;z-index:80;font-family:var(--mono);
+  font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--fg-muted);
+  pointer-events:none;
+}
+.hud.tr{top:22px;right:80px;text-align:right}
+.hud.bl{bottom:20px;left:22px;display:flex;flex-direction:column;gap:2px}
+.hud.br{bottom:20px;right:22px;text-align:right;display:flex;flex-direction:column;gap:2px}
+.hud .val{color:var(--fg);font-weight:600}
+.hud .live::before{content:"";display:inline-block;width:5px;height:5px;border-radius:99px;background:var(--accent);margin-right:8px;vertical-align:middle;box-shadow:0 0 12px color-mix(in oklab, var(--accent) 70%, transparent);animation:pulse 1.6s ease-in-out infinite}
+@media (max-width:880px){.hud.tr,.hud.bl,.hud.br{display:none}}
+
+/* huge section numerals */
+.bignum{
+  position:absolute;
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(220px, 38vw, 560px);
+  line-height:.78;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:1px var(--hairline-2);
+  pointer-events:none;user-select:none;
+  z-index:0;
+}
+.bignum.tl{top:-.08em;left:var(--pad-x)}
+.bignum.tr{top:-.08em;right:var(--pad-x)}
+.bignum.br{bottom:-.18em;right:var(--pad-x)}
+
+/* auto big-number for sections with data-num */
+section.section[data-num]{overflow:hidden}
+section.section[data-num]::before{
+  content:attr(data-num);
+  position:absolute;top:-.12em;right:max(var(--pad-x), 5vw);
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(280px, 44vw, 720px);
+  line-height:.78;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1px var(--hairline);
+  pointer-events:none;user-select:none;z-index:0;
+  white-space:nowrap;
+}
+section.section[data-num] .wrap{position:relative;z-index:1}
+body{
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.55;
+  font-weight:400;
+  letter-spacing:-0.005em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+
+/* subtle film grain across the whole page */
+body::before{
+  content:"";
+  position:fixed;inset:0;pointer-events:none;z-index:1000;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  opacity:var(--grain-opacity);
+  mix-blend-mode:overlay;
+}
+
+::selection{background:var(--accent);color:var(--accent-ink)}
+
+/* ───────── typography ───────── */
+.display{
+  font-family:var(--display);
+  font-weight:400;
+  letter-spacing:.005em;
+  line-height:.86;
+  text-transform:uppercase;
+}
+.eyebrow{
+  font-family:var(--mono);
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--fg-muted);
+}
+.eyebrow .dot{
+  display:inline-block;width:6px;height:6px;border-radius:99px;
+  background:var(--accent);vertical-align:middle;margin-right:10px;
+  transform:translateY(-1px);
+}
+
+h2.section-title{
+  font-family:var(--display);
+  font-weight:400;
+  font-size:clamp(56px, 9vw, 140px);
+  line-height:.88;
+  letter-spacing:.005em;
+  text-transform:uppercase;
+  margin:0;
+}
+h2.section-title .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+h2.section-title .slash{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:400;margin:0 .1em}
+
+.lede{
+  font-size:clamp(16px, 1.15vw, 19px);
+  line-height:1.6;
+  color:var(--fg-soft);
+  max-width:62ch;
+}
+
+/* ───────── layout helpers ───────── */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad-x)}
+section{position:relative}
+section.section{padding:var(--section-pad-y) 0}
+.section-hd{display:flex;flex-direction:column;gap:16px;margin-bottom:64px}
+.section-hd .row{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;flex-wrap:wrap}
+
+/* ───────── nav ───────── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  transition:background .35s ease, backdrop-filter .35s ease, border-color .35s ease, padding .35s ease;
+  border-bottom:1px solid transparent;
+}
+.nav .inner{
+  max-width:var(--max);margin:0 auto;padding:22px var(--pad-x);
+  display:flex;align-items:center;justify-content:space-between;gap:32px;
+  transition:padding .35s ease;
+}
+.nav.scrolled{
+  background:color-mix(in oklab, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom-color:var(--hairline);
+}
+.nav.scrolled .inner{padding-top:14px;padding-bottom:14px}
+
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg);font-family:var(--mono);font-weight:600;letter-spacing:.04em;font-size:14px}
+.brand .mark{
+  width:30px;height:30px;border-radius:6px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  display:grid;place-items:center;
+  font-family:var(--display);font-size:18px;line-height:1;
+  box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 45%, transparent);
+}
+.brand .sub{color:var(--fg-muted);font-weight:500;letter-spacing:.18em;text-transform:uppercase;font-size:10px}
+
+.nav-links{display:flex;gap:36px}
+.nav-links a{
+  text-decoration:none;color:var(--fg-soft);
+  font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  transition:color .2s;
+  position:relative;
+}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:100%;bottom:-6px;height:1px;background:var(--accent);
+  transition:right .25s ease;
+}
+.nav-links a:hover::after{right:0}
+@media (max-width:880px){ .nav-links{display:none} }
+
+/* ───────── buttons ───────── */
+.btn{
+  display:inline-flex;align-items:center;gap:12px;
+  padding:18px 26px;border-radius:999px;
+  font-family:var(--mono);font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .15s ease, background .25s ease, color .25s ease, border-color .25s ease, box-shadow .25s ease;
+  white-space:nowrap;
+}
+.btn:active{transform:scale(.97)}
+.btn .arrow{display:inline-block;transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(4px)}
+
+.btn-primary{background:var(--accent-grad);background-size:200% 200%;color:var(--accent-ink);box-shadow:0 0 0 0 color-mix(in oklab, var(--accent) 35%, transparent);transition:transform .15s ease, background-position .6s ease, box-shadow .25s ease}
+.btn-primary:hover{background-position:100% 100%;box-shadow:0 10px 32px -6px color-mix(in oklab, var(--accent) 55%, transparent), 0 0 28px 2px color-mix(in oklab, var(--accent-2) 30%, transparent)}
+
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--hairline-2)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.btn-sm{padding:12px 18px;font-size:11px}
+
+/* ───────── HERO ───────── */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:140px var(--pad-x) 56px;
+  overflow:hidden;
+  color:#fff;
+  background:#000;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:#000;
+  will-change:transform;
+}
+.hero-bg img{
+  width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.2) contrast(1.1) brightness(.75);
+  transform:scale(1.08);
+  animation:slow-zoom 30s ease-out infinite alternate;
+}
+@keyframes slow-zoom{ from{transform:scale(1.06) translateY(0)} to{transform:scale(1.14) translateY(-2%)} }
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at var(--mx,30%) var(--my,40%), rgba(255,107,53,.22) 0%, rgba(251,191,36,.10) 25%, transparent 55%),
+    linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.05) 35%, rgba(0,0,0,.2) 65%, rgba(0,0,0,.92) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.7) 0%, rgba(0,0,0,0) 55%);
+}
+
+/* spotlight that follows mouse */
+.hero-spot{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(circle 320px at var(--mx,50%) var(--my,50%), rgba(255,255,255,.05) 0%, transparent 70%);
+  mix-blend-mode:overlay;
+}
+
+/* huge background numeral */
+.hero-num{
+  position:absolute;left:var(--pad-x);top:38%;z-index:1;
+  font-family:var(--display);font-size:clamp(140px, 20vw, 320px);line-height:.78;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.18);
+  letter-spacing:-.01em;pointer-events:none;user-select:none;
+  transform:translateY(-50%);
+}
+
+.hero-inner{position:relative;z-index:3;max-width:var(--max);width:100%;margin:0 auto}
+
+.hero-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);gap:24px;flex-wrap:wrap;
+  margin-bottom:64px;
+}
+.hero-top .grid-meta{display:flex;flex-direction:column;gap:2px}
+.hero-top .grid-meta b{color:#fff;font-weight:600;letter-spacing:.18em}
+.hero-top .live{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:500}
+.hero-top .live::before{
+  content:"";width:7px;height:7px;border-radius:99px;background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.85)}}
+
+/* ── kinetic headline ── */
+.kinetic{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(72px, 15.5vw, 280px);
+  line-height:.82;letter-spacing:-.01em;text-transform:uppercase;
+  margin:0;color:#fff;
+}
+.kinetic .line{display:block;overflow:hidden;position:relative}
+.kinetic .line>span{display:inline-block;animation:rise-in 1.1s cubic-bezier(.2,.7,.1,1) both;will-change:transform}
+.kinetic .l2>span{animation-delay:.1s}
+.kinetic .l3>span{animation-delay:.2s}
+.kinetic .accent{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;filter:drop-shadow(0 0 24px color-mix(in oklab, var(--accent) 30%, transparent))}
+.kinetic .stroke{
+  -webkit-text-stroke:1.5px #fff;color:transparent;
+}
+
+/* image-filled text */
+.kinetic .filled{
+  background:url('https://images.unsplash.com/photo-1517438476312-10d79c077509?w=2000&q=80&auto=format') center/cover;
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  -webkit-text-stroke:0;
+  filter:contrast(1.15) brightness(1.1);
+  text-shadow:none;
+}
+
+/* slash mark drawing */
+.kinetic .slash{
+  display:inline-block;color:var(--accent);
+  animation:slashIn 1s ease .4s both;
+}
+@keyframes slashIn{from{transform:scaleX(0);transform-origin:left}to{transform:scaleX(1)}}
+
+@keyframes rise-in{from{transform:translateY(105%) skewY(5deg);opacity:0}to{transform:translateY(0) skewY(0);opacity:1}}
+
+/* spinning sticker */
+.sticker{
+  position:absolute;right:var(--pad-x);top:18%;z-index:4;
+  width:140px;height:140px;
+  display:grid;place-items:center;
+  pointer-events:none;
+}
+@media (max-width:780px){.sticker{width:104px;height:104px;top:120px;right:20px}}
+.sticker .ring{
+  position:absolute;inset:0;
+  animation:spin 14s linear infinite;
+  color:#fff;
+}
+.sticker .core{
+  width:38%;height:38%;border-radius:99px;background:var(--accent-grad);
+  display:grid;place-items:center;color:var(--accent-ink);
+  font-family:var(--mono);font-size:18px;font-weight:700;
+  box-shadow:0 0 24px color-mix(in oklab, var(--accent) 60%, transparent), 0 0 48px color-mix(in oklab, var(--accent-2) 25%, transparent);
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.hero-meta{
+  display:grid;
+  grid-template-columns: 1.1fr .9fr;
+  gap:48px;align-items:end;
+  margin-top:48px;
+}
+@media (max-width:780px){.hero-meta{grid-template-columns:1fr;gap:28px;margin-top:32px}}
+.hero-sub{
+  font-size:clamp(15px, 1.2vw, 19px);
+  line-height:1.55;
+  color:rgba(255,255,255,.82);
+  max-width:46ch;
+  position:relative;padding-left:18px;
+}
+.hero-sub::before{
+  content:"";position:absolute;left:0;top:.4em;bottom:.4em;width:2px;background:var(--accent);
+}
+.hero-sub strong{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;font-weight:700}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:780px){.hero-cta{justify-content:flex-start}}
+
+/* counter strip */
+.counter-strip{
+  position:relative;z-index:3;
+  display:grid;grid-template-columns:repeat(4, 1fr);
+  border-top:1px solid rgba(255,255,255,.15);
+  margin-top:48px;padding-top:24px;
+}
+@media (max-width:720px){.counter-strip{grid-template-columns:repeat(2, 1fr);gap:24px 16px}}
+.counter-strip .c{display:flex;flex-direction:column;gap:6px;padding-right:24px}
+.counter-strip .c .v{
+  font-family:var(--display);font-size:clamp(40px, 5vw, 72px);line-height:.85;color:#fff;
+  text-transform:uppercase;
+}
+.counter-strip .c .v em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin-right:6px}
+.counter-strip .c .l{font-family:var(--mono);font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+
+/* hero bottom bar */
+.hero-bottom{
+  position:absolute;left:var(--pad-x);right:var(--pad-x);bottom:24px;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);
+  z-index:3;pointer-events:none;
+}
+.scroll-ind{display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.7)}
+.scroll-ind .bar{
+  width:1px;height:54px;background:linear-gradient(180deg, transparent, rgba(255,255,255,.5) 25%, var(--accent));
+  position:relative;overflow:hidden;
+}
+.scroll-ind .bar::after{
+  content:"";position:absolute;top:-30%;left:0;right:0;height:30%;background:rgba(255,255,255,.95);
+  animation:scrollshine 2s ease-in-out infinite;
+}
+@keyframes scrollshine{0%{top:-30%}100%{top:100%}}
+
+.hero-tags{display:flex;gap:18px;flex-wrap:wrap}
+.hero-tags span{position:relative;padding-right:18px}
+.hero-tags span:not(:last-child)::after{
+  content:"";position:absolute;right:0;top:50%;width:3px;height:3px;border-radius:99px;background:rgba(255,255,255,.45);
+  transform:translateY(-50%);
+}
+
+/* ───────── ABOUT ───────── */
+.about{background:var(--bg)}
+.about-grid{
+  display:grid;
+  grid-template-columns: minmax(0, 0.55fr) minmax(0, 0.45fr);
+  gap:clamp(40px, 6vw, 96px);
+  align-items:center;
+}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr}}
+.about-photo{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;
+  background:#1a1a1a;
+}
+.about-photo img{
+  width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05);
+  transition:transform 1.2s ease;
+}
+.about-photo:hover img{transform:scale(1.04)}
+.about-photo .badge{
+  position:absolute;left:20px;top:20px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  padding:8px 14px;border-radius:99px;
+  box-shadow:0 6px 20px -4px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.about-photo .sig{
+  position:absolute;right:20px;bottom:20px;color:#fff;
+  font-family:var(--display);font-size:38px;line-height:.9;text-transform:uppercase;
+  text-shadow:0 4px 24px rgba(0,0,0,.6);
+}
+.about-photo .sig small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.7);margin-top:6px}
+
+.about-copy h2{margin-top:0}
+.about-copy .signature{
+  margin-top:36px;font-family:var(--display);font-size:32px;line-height:1;text-transform:uppercase;
+}
+.about-copy .signature span{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+.stats{
+  margin-top:56px;
+  display:grid;grid-template-columns:repeat(3, 1fr);
+  border-top:1px solid var(--hairline);
+}
+.stats .stat{
+  padding:28px 0;display:flex;flex-direction:column;gap:6px;
+  border-right:1px solid var(--hairline);padding-right:24px;
+}
+.stats .stat:last-child{border-right:0}
+.stats .num{
+  font-family:var(--display);font-size:clamp(40px, 5vw, 64px);line-height:.9;
+  text-transform:uppercase;
+}
+.stats .num em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.stats .lab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted)}
+
+.about-meta{display:flex;gap:14px;margin-top:32px;align-items:center;flex-wrap:wrap}
+.about-meta .ig{
+  display:inline-flex;align-items:center;gap:10px;
+  color:var(--fg-soft);text-decoration:none;
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  padding:10px 14px;border:1px solid var(--hairline-2);border-radius:99px;
+  transition:border-color .2s, color .2s;
+}
+.about-meta .ig:hover{color:var(--fg);border-color:var(--fg)}
+
+/* ───────── marquee divider ───────── */
+.marquee{
+  border-top:1px solid var(--hairline);border-bottom:1px solid var(--hairline);
+  padding:28px 0;overflow:hidden;white-space:nowrap;
+  font-family:var(--display);font-size:clamp(40px, 5vw, 72px);line-height:1;text-transform:uppercase;
+}
+.marquee .track{display:inline-flex;gap:48px;animation:scroll-x 28s linear infinite}
+.marquee .track span{display:inline-flex;align-items:center;gap:48px}
+.marquee .track .dot{width:12px;height:12px;border-radius:99px;background:var(--accent);display:inline-block}
+.marquee .ghost{color:transparent;-webkit-text-stroke:1px var(--fg);opacity:.5}
+@keyframes scroll-x{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ───────── PROGRAMS ───────── */
+.programs{background:var(--bg-2)}
+.programs-grid{
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:14px;
+}
+@media (max-width:1100px){.programs-grid{grid-template-columns:repeat(2, 1fr)}}
+@media (max-width:600px){.programs-grid{grid-template-columns:1fr}}
+
+.program{
+  position:relative;aspect-ratio:3/4.4;overflow:hidden;
+  background:#0a0a0a;color:#fff;
+  border-radius:4px;cursor:pointer;
+  isolation:isolate;
+}
+.program img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.3) contrast(1.1) brightness(.7);
+  transition:transform 1.2s cubic-bezier(.2,.7,.1,1), filter .6s ease;
+  z-index:0;
+}
+.program::before{
+  content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg, rgba(0,0,0,.25) 0%, rgba(0,0,0,.1) 40%, rgba(0,0,0,.85) 100%);
+  transition:opacity .4s ease;
+}
+.program:hover img{transform:scale(1.08)}
+.program:hover::before{background:linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,.2) 40%, rgba(0,0,0,.92) 100%)}
+
+.program .num{
+  position:absolute;top:20px;left:22px;z-index:2;
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.7);
+}
+.program .arr{
+  position:absolute;top:20px;right:22px;z-index:2;
+  width:34px;height:34px;border-radius:99px;border:1px solid rgba(255,255,255,.35);
+  display:grid;place-items:center;color:#fff;
+  transition:background .25s, color .25s, border-color .25s;
+}
+.program:hover .arr{background:var(--accent-grad);border-color:transparent;color:var(--accent-ink);box-shadow:0 6px 18px -4px color-mix(in oklab, var(--accent) 55%, transparent)}
+
+.program .body{
+  position:absolute;left:22px;right:22px;bottom:22px;z-index:2;
+  display:flex;flex-direction:column;gap:10px;
+}
+.program h3{
+  font-family:var(--display);font-weight:400;font-size:clamp(34px, 3.4vw, 52px);
+  line-height:.9;letter-spacing:.005em;text-transform:uppercase;margin:0;
+  transition:transform .35s cubic-bezier(.2,.7,.1,1);
+}
+.program:hover h3{transform:translateY(-4px)}
+.program .tagline{
+  font-family:var(--mono);font-size:12px;color:rgba(255,255,255,.8);
+  max-height:0;opacity:0;overflow:hidden;
+  transition:max-height .4s ease, opacity .4s ease, margin .4s ease;
+}
+.program:hover .tagline{max-height:80px;opacity:1;margin-bottom:4px}
+.program .meta{
+  display:flex;justify-content:space-between;gap:12px;align-items:center;
+  border-top:1px solid rgba(255,255,255,.18);padding-top:12px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);
+}
+.program .meta .price{color:#fff;font-weight:600}
+.program .meta .price em{font-style:normal;background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;margin-right:4px}
+
+/* ───────── METHOD ───────── */
+.method{background:var(--bg)}
+.steps{
+  display:grid;grid-template-columns:repeat(4, 1fr);gap:0;
+  border-top:1px solid var(--hairline);
+}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2, 1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{
+  padding:36px 28px 36px 0;border-right:1px solid var(--hairline);
+  position:relative;display:flex;flex-direction:column;gap:18px;min-height:280px;
+}
+.step:last-child{border-right:0}
+@media (max-width:900px){.step:nth-child(2n){border-right:0}}
+
+.step .idx{
+  font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--fg-muted);display:flex;align-items:center;gap:10px;
+}
+.step .idx .n{
+  font-family:var(--display);font-size:60px;line-height:.85;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+}
+.step h3{
+  font-family:var(--display);font-weight:400;font-size:36px;line-height:.9;
+  letter-spacing:.005em;text-transform:uppercase;margin:0;
+}
+.step p{color:var(--fg-soft);font-size:15px;line-height:1.6;margin:0}
+.step .tick{
+  margin-top:auto;font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted);
+  display:flex;align-items:center;gap:8px;
+}
+.step .tick::before{
+  content:"";width:18px;height:1px;background:var(--accent);
+}
+
+/* ───────── TESTIMONIALS ───────── */
+.testimonials{background:var(--bg-2)}
+.tcards{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px}
+@media (max-width:1000px){.tcards{grid-template-columns:1fr 1fr}}
+@media (max-width:680px){.tcards{grid-template-columns:1fr}}
+
+.tcard{
+  background:var(--card);
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  padding:0;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.tcard .img{aspect-ratio:4/3;overflow:hidden;position:relative;background:#0a0a0a}
+.tcard .img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) contrast(1.05)}
+.tcard .img .ba{
+  position:absolute;left:14px;bottom:14px;
+  display:flex;gap:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+}
+.tcard .img .ba span{background:rgba(0,0,0,.7);color:#fff;padding:6px 10px;border-radius:99px;backdrop-filter:blur(8px)}
+.tcard .img .ba .gain{background:var(--accent-grad);color:var(--accent-ink);box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 50%, transparent)}
+
+.tcard .body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:14px;flex:1}
+.tcard .stars{display:flex;gap:3px;color:var(--accent);font-size:14px;letter-spacing:2px}
+.tcard q{
+  font-family:var(--body);
+  font-size:17px;line-height:1.5;font-weight:500;
+  color:var(--fg);
+  quotes:"“" "”";
+  display:block;
+}
+.tcard .meta{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;border-top:1px solid var(--hairline);padding-top:14px}
+.tcard .who{font-family:var(--mono);font-size:12px;letter-spacing:.05em;color:var(--fg);font-weight:600}
+.tcard .who small{display:block;color:var(--fg-muted);font-weight:500;letter-spacing:.1em;margin-top:2px}
+.tcard .result{
+  font-family:var(--display);font-size:36px;line-height:.9;
+  background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+  text-transform:uppercase;text-align:right;
+}
+.tcard .result small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--fg-muted)}
+
+.reviews-bar{
+  display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  margin-top:48px;padding:18px 24px;border:1px solid var(--hairline);border-radius:99px;
+  background:var(--card);
+  width:fit-content;
+}
+.reviews-bar .g{
+  font-family:var(--mono);font-weight:700;letter-spacing:.04em;font-size:13px;
+}
+.reviews-bar .g .x{color:#4285F4}.reviews-bar .g .y{color:#FBBC05}.reviews-bar .g .z{color:#34A853}.reviews-bar .g .w{color:#EA4335}
+.reviews-bar .score{font-family:var(--display);font-size:28px;line-height:1}
+.reviews-bar .stars{color:var(--accent);letter-spacing:2px}
+.reviews-bar .count{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* ───────── PRICING ───────── */
+.pricing{background:var(--bg)}
+.tiers{display:grid;grid-template-columns:repeat(3, 1fr);gap:14px;align-items:stretch}
+@media (max-width:900px){.tiers{grid-template-columns:1fr}}
+.tier{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--hairline);
+  border-radius:4px;
+  padding:32px 28px 32px;
+  display:flex;flex-direction:column;gap:18px;
+}
+.tier.featured{
+  background:var(--fg);color:var(--bg);
+  border-color:var(--fg);
+  transform:translateY(-16px);
+  box-shadow:0 30px 60px -20px color-mix(in oklab, var(--accent) 35%, transparent), 0 0 0 1px color-mix(in oklab, var(--accent-2) 25%, transparent);
+}
+.tier.featured *{color:inherit}
+.tier.featured .price-num{background:var(--accent-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.tier.featured .feat li::before{background:var(--accent)}
+@media (max-width:900px){.tier.featured{transform:none}}
+
+.tier .badge{
+  position:absolute;top:-13px;left:24px;
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:7px 12px;border-radius:99px;
+  box-shadow:0 8px 22px -6px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.tier .tname{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted)}
+.tier h3{font-family:var(--display);font-weight:400;font-size:44px;line-height:.9;letter-spacing:.005em;text-transform:uppercase;margin:0}
+.tier .price-num{
+  font-family:var(--display);font-size:84px;line-height:.85;color:var(--fg);
+}
+.tier .price-num .cur{font-size:36px;vertical-align:top;margin-right:4px}
+.tier .price-num small{font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--fg-muted);text-transform:uppercase;display:block;margin-top:8px;font-weight:500}
+.tier p.tdesc{margin:0;color:var(--fg-soft);font-size:14px;line-height:1.5}
+.tier .feat{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.tier .feat li{
+  font-size:14px;color:var(--fg-soft);position:relative;padding-left:22px;line-height:1.45;
+}
+.tier .feat li::before{
+  content:"";position:absolute;left:0;top:.55em;
+  width:10px;height:1px;background:var(--accent);
+}
+.tier .feat li.off{opacity:.4;text-decoration:line-through}
+.tier .btn{margin-top:8px;width:100%;justify-content:center}
+.tier.featured .btn-ghost{color:var(--bg);border-color:var(--bg)}
+.tier.featured .btn-ghost:hover{background:var(--bg);color:var(--fg)}
+
+/* ───────── FAQ ───────── */
+.faq{background:var(--bg-2)}
+.faq-list{display:flex;flex-direction:column;border-top:1px solid var(--hairline)}
+.faq-item{border-bottom:1px solid var(--hairline)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding:28px 0;background:transparent;border:0;cursor:pointer;
+  text-align:left;color:var(--fg);
+  font-family:var(--display);font-size:clamp(22px, 2.2vw, 32px);line-height:1;letter-spacing:.005em;text-transform:uppercase;
+  transition:padding-left .3s ease;
+}
+.faq-item.open .faq-q{padding-left:14px}
+.faq-q .plus{
+  width:36px;height:36px;border-radius:99px;border:1px solid var(--hairline-2);
+  display:grid;place-items:center;color:var(--fg);
+  flex-shrink:0;position:relative;transition:background .25s, border-color .25s, transform .35s ease;
+}
+.faq-q .plus::before,.faq-q .plus::after{
+  content:"";position:absolute;background:currentColor;
+}
+.faq-q .plus::before{width:12px;height:1.5px}
+.faq-q .plus::after{width:1.5px;height:12px;transition:transform .3s ease}
+.faq-item.open .faq-q .plus{background:var(--accent-grad);border-color:transparent;color:var(--accent-ink);transform:rotate(45deg);box-shadow:0 4px 14px -4px color-mix(in oklab, var(--accent) 55%, transparent)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .4s ease;
+}
+.faq-item.open .faq-a{max-height:240px}
+.faq-a .inner{padding:0 0 28px;color:var(--fg-soft);max-width:72ch;font-size:15px;line-height:1.6}
+
+/* ───────── CONTACT ───────── */
+.contact{
+  position:relative;
+  padding:var(--section-pad-y) 0;
+  background:var(--bg);
+  overflow:hidden;
+}
+.contact-bg{
+  position:absolute;inset:0;z-index:0;opacity:.35;
+}
+.contact-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) contrast(1.1) brightness(.4)}
+.contact-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, var(--bg) 0%, transparent 30%, transparent 70%, var(--bg) 100%);
+}
+.contact .wrap{position:relative;z-index:1}
+
+.contact h2.section-title{margin-bottom:24px}
+.contact .lede{margin-bottom:56px}
+
+.form{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+  max-width:920px;
+}
+.form .full{grid-column:1 / -1}
+@media (max-width:680px){.form{grid-template-columns:1fr}}
+
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{
+  font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);
+}
+.field label .req{color:var(--accent);margin-left:4px}
+.field input,.field select,.field textarea{
+  background:transparent;
+  border:0;border-bottom:1px solid var(--hairline-2);
+  padding:14px 0;color:var(--fg);
+  font-family:var(--body);font-size:16px;
+  outline:none;
+  transition:border-color .25s;
+  border-radius:0;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-bottom-color:var(--accent)}
+.field textarea{min-height:80px;resize:vertical}
+.field select{appearance:none;background-image:linear-gradient(45deg, transparent 50%, var(--fg-muted) 50%), linear-gradient(135deg, var(--fg-muted) 50%, transparent 50%);background-position:right 6px center, right 0 center;background-size:6px 6px, 6px 6px;background-repeat:no-repeat;padding-right:24px}
+
+.form-foot{
+  grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:24px;
+  flex-wrap:wrap;margin-top:18px;
+}
+.form-foot .legal{font-size:12px;color:var(--fg-muted);max-width:46ch}
+.form-foot .legal a{color:var(--fg-soft)}
+
+.contact-aside{margin-top:80px;display:grid;grid-template-columns:repeat(4, 1fr);gap:24px;border-top:1px solid var(--hairline);padding-top:36px}
+@media (max-width:780px){.contact-aside{grid-template-columns:1fr 1fr}}
+.cinfo .lab{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);margin-bottom:8px}
+.cinfo .val{font-family:var(--display);font-size:22px;line-height:1;text-transform:uppercase;color:var(--fg)}
+.cinfo .val a{color:inherit;text-decoration:none}
+.cinfo .val a:hover{color:var(--accent)}
+
+/* success toast */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translate(-50%, 30px);
+  background:var(--accent-grad);color:var(--accent-ink);
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  padding:14px 22px;border-radius:99px;
+  opacity:0;transition:opacity .3s, transform .3s;
+  z-index:200;pointer-events:none;
+  box-shadow:0 12px 36px rgba(0,0,0,.4), 0 0 32px -8px color-mix(in oklab, var(--accent) 55%, transparent);
+}
+.toast.on{opacity:1;transform:translate(-50%, 0)}
+
+/* ───────── FOOTER ───────── */
+.footer{background:var(--bg-2);padding:64px 0 36px;border-top:1px solid var(--hairline)}
+.footer-big{
+  font-family:var(--display);font-size:clamp(80px, 16vw, 280px);line-height:.86;text-transform:uppercase;
+  color:transparent;-webkit-text-stroke:1px var(--fg);
+  margin:0 0 40px;letter-spacing:.005em;
+  white-space:nowrap;overflow:hidden;text-overflow:clip;
+}
+.footer-big .accent{-webkit-text-stroke:1px var(--accent);color:transparent}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;align-items:start}
+@media (max-width:780px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer h4{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);margin:0 0 14px}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.footer a{color:var(--fg-soft);text-decoration:none;font-size:14px}
+.footer a:hover{color:var(--fg)}
+.footer .bot{margin-top:52px;padding-top:24px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-muted)}
+
+/* ───────── reveal-on-scroll ───────── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.1,1), transform .9s cubic-bezier(.2,.7,.1,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal-1{transition-delay:.05s}
+.reveal-2{transition-delay:.1s}
+.reveal-3{transition-delay:.15s}
+.reveal-4{transition-delay:.2s}
+
+/* fixed side rail */
+.side-rail{
+  position:fixed;left:18px;top:50%;transform:translateY(-50%);
+  z-index:50;display:flex;flex-direction:column;gap:14px;align-items:center;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fg-muted);
+  writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);
+}
+@media (max-width:1100px){.side-rail{display:none}}
+</style>
+</head>
+<body data-theme="dark" data-accent="red">
+
+<!-- custom cursor + scroll progress + HUD -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scroll-prog"><div class="bar" id="scrollBar"></div></div>
+<div class="hud bl">
+  <span>Frame <span class="val" id="frame">000</span> · 24fps</span>
+  <span>v 2.0 · 2026.05</span>
+</div>
+<div class="hud br">
+  <span class="live">Recording</span>
+  <span>Paris &nbsp;·&nbsp; <span class="val" id="clock">00:00:00</span></span>
+</div>
+
+<!-- side rail -->
+<div class="side-rail">EST. 2017 — PARIS, FR</div>
+
+<!-- ───────── NAV ───────── -->
+<nav class="nav" id="nav">
+  <div class="inner">
+    <a class="brand" href="#top">
+      <span class="mark">M</span>
+      <span>MAX TORRES<br><span class="sub">Coach perso · Paris</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#about">À propos</a>
+      <a href="#programs">Programmes</a>
+      <a href="#method">Méthode</a>
+      <a href="#pricing">Tarifs</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#contact" class="btn btn-primary btn-sm">Séance offerte <span class="arrow">→</span></a>
+  </div>
+</nav>
+
+<!-- ───────── HERO ───────── -->
+<header class="hero" id="top" data-screen-label="01 Hero">
+  <div class="hero-bg" id="heroBg">
+    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=2400&q=80&auto=format" alt="Athlète à l'entraînement">
+  </div>
+  <div class="hero-spot" id="heroSpot"></div>
+  <div class="hero-num" aria-hidden="true">01</div>
+
+  <!-- rotating sticker -->
+  <div class="sticker">
+    <svg class="ring" viewBox="0 0 140 140" aria-hidden="true">
+      <defs><path id="circle" d="M70,70 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs>
+      <text font-family="Space Grotesk" font-size="10" letter-spacing="3" fill="currentColor" font-weight="600">
+        <textPath href="#circle">SÉANCE DÉCOUVERTE OFFERTE — SÉANCE DÉCOUVERTE OFFERTE — </textPath>
+      </text>
+    </svg>
+    <div class="core">↓</div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-top">
+      <div class="grid-meta"><span>48.8736°N&nbsp;&nbsp;2.3243°E</span><b>Paris 8e · Studio + Domicile + Visio</b></div>
+      <div class="grid-meta" style="text-align:right">
+        <span class="live">En lice — 4 places restantes en mai 2026</span>
+        <b>EST. 2017 · BPJEPS AGFF</b>
+      </div>
+    </div>
+
+    <h1 class="kinetic">
+      <span class="line l1"><span>Reprends</span></span>
+      <span class="line l2"><span>le <i class="slash" style="font-style:normal">—</i> <span class="filled">contrôle</span></span></span>
+      <span class="line l3"><span class="stroke">de ton corps<span class="accent" style="-webkit-text-stroke:0">.</span></span></span>
+    </h1>
+
+    <div class="hero-meta">
+      <p class="hero-sub">Coaching sportif personnalisé à Paris.<br>Performance, transformation, force, mobilité — <strong>résultats mesurés en 12 semaines</strong>, ou la 13e est offerte.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary magnet">Séance offerte <span class="arrow">→</span></a>
+        <a href="#programs" class="btn btn-ghost magnet">Voir les programmes</a>
+      </div>
+    </div>
+
+    <div class="counter-strip">
+      <div class="c"><span class="v"><em>+</em><span data-count="200">0</span></span><span class="l">Clients accompagnés</span></div>
+      <div class="c"><span class="v"><span data-count="8">0</span> <em>ans</em></span><span class="l">D'expérience terrain</span></div>
+      <div class="c"><span class="v"><span data-count="12">0</span> <em>sem</em></span><span class="l">Pour des résultats mesurés</span></div>
+      <div class="c"><span class="v"><span data-count="49" data-divide="10">0</span><em>/5</em></span><span class="l">Note Google · 87 avis</span></div>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="scroll-ind">
+      <span>Scroll</span>
+      <span class="bar"></span>
+    </div>
+    <div class="hero-tags">
+      <span>BPJEPS AGFF</span>
+      <span>+ 200 clients</span>
+      <span>8 ans</span>
+      <span>Note 4.9 / 5</span>
+    </div>
+  </div>
+</header>
+
+<!-- marquee divider -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span><span class="ghost">Performance</span> <span class="dot"></span> Transformation <span class="dot"></span> <span class="ghost">Strength</span> <span class="dot"></span> Mobility <span class="dot"></span> <i style="color:var(--accent);font-style:normal">→ Reprends le contrôle ←</i> <span class="dot"></span> <span class="ghost">Performance</span> <span class="dot"></span> Transformation <span class="dot"></span> <span class="ghost">Strength</span> <span class="dot"></span> Mobility <span class="dot"></span>&nbsp;</span>
+    <span><span class="ghost">Performance</span> <span class="dot"></span> Transformation <span class="dot"></span> <span class="ghost">Strength</span> <span class="dot"></span> Mobility <span class="dot"></span> <i style="color:var(--accent);font-style:normal">→ Reprends le contrôle ←</i> <span class="dot"></span> <span class="ghost">Performance</span> <span class="dot"></span> Transformation <span class="dot"></span> <span class="ghost">Strength</span> <span class="dot"></span> Mobility <span class="dot"></span>&nbsp;</span>
+  </div>
+</div>
+
+<!-- ───────── ABOUT ───────── -->
+<section class="section about" id="about" data-screen-label="02 About" data-num="02">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <span class="badge">Le coach</span>
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1600&q=80&auto=format" alt="Max Torres, coach sportif">
+        <div class="sig">MAX TORRES<small>BPJEPS — Paris</small></div>
+      </div>
+
+      <div class="about-copy">
+        <div class="eyebrow reveal"><span class="dot"></span>À propos — 02</div>
+        <h2 class="section-title reveal reveal-1">Je ne vends<br>pas un abo.<br><span class="accent">Je vends des</span><br>résultats.</h2>
+        <p class="lede reveal reveal-2" style="margin-top:32px">
+          Ancien sprinter universitaire, j'ai accompagné plus de 200 cadres et entrepreneurs parisiens qui voulaient retrouver de la force, dormir mieux, et arrêter de procrastiner sur leur santé. Je travaille en petit comité&nbsp;: 12 clients actifs, jamais plus. Chacun mérite une programmation à la virgule près.
+        </p>
+        <div class="signature reveal reveal-3">— Max T. <span>///</span></div>
+
+        <div class="stats reveal reveal-4">
+          <div class="stat"><span class="num"><em>+</em>200</span><span class="lab">Clients accompagnés</span></div>
+          <div class="stat"><span class="num">8 <em>ans</em></span><span class="lab">D'expérience terrain</span></div>
+          <div class="stat"><span class="num">BPJEPS</span><span class="lab">AGFF · Préparation physique</span></div>
+        </div>
+
+        <div class="about-meta reveal reveal-4">
+          <a class="ig" href="#" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            @maxtorres.coach — 14.2k
+          </a>
+          <span style="font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--fg-muted)">Réponses sous 4 h</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PROGRAMS ───────── -->
+<section class="section programs" id="programs" data-screen-label="03 Programs" data-num="03">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Programmes — 03</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Quatre<br>terrains<br><span class="accent">de jeu.</span></h2>
+        <p class="lede reveal reveal-2">Chaque programme commence par un bilan posture, force et VO₂. Tu choisis le terrain ; on construit la saison à deux. Présentiel à domicile, en studio privatif Paris 8e, ou en visio.</p>
+      </div>
+    </div>
+
+    <div class="programs-grid">
+      <article class="program reveal">
+        <img src="https://images.unsplash.com/photo-1517438476312-10d79c077509?w=1200&q=80&auto=format" alt="">
+        <span class="num">01 / Sport</span>
+        <span class="arr">→</span>
+        <div class="body">
+          <h3>Performance</h3>
+          <p class="tagline">Prépa physique pour amateurs exigeants — marathon, trail, trail running, raids.</p>
+          <div class="meta"><span>12 sem · Présentiel + visio</span><span class="price"><em>dès</em>180 €</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-1">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200&q=80&auto=format" alt="">
+        <span class="num">02 / Body</span>
+        <span class="arr">→</span>
+        <div class="body">
+          <h3>Transformation</h3>
+          <p class="tagline">Perte de gras, recomposition corporelle, nutrition guidée — sans régime extrême.</p>
+          <div class="meta"><span>16 sem · Domicile + nutrition</span><span class="price"><em>dès</em>220 €</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-2">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200&q=80&auto=format" alt="">
+        <span class="num">03 / Power</span>
+        <span class="arr">→</span>
+        <div class="body">
+          <h3>Strength</h3>
+          <p class="tagline">Prise de masse, force pure, hypertrophie raisonnée — barre, kettlebell, gainage.</p>
+          <div class="meta"><span>12 sem · Studio privé Paris 8</span><span class="price"><em>dès</em>200 €</span></div>
+        </div>
+      </article>
+
+      <article class="program reveal reveal-3">
+        <img src="https://images.unsplash.com/photo-1599447421416-3414500d18a5?w=1200&q=80&auto=format" alt="">
+        <span class="num">04 / Repair</span>
+        <span class="arr">→</span>
+        <div class="body">
+          <h3>Mobility</h3>
+          <p class="tagline">Mobilité articulaire, posture de bureau, récupération — fini les lombalgies du lundi.</p>
+          <div class="meta"><span>8 sem · Visio + auto-soin</span><span class="price"><em>dès</em>140 €</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── METHOD ───────── -->
+<section class="section method" id="method" data-screen-label="04 Method" data-num="04">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Méthode — 04</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Quatre<br>étapes.<br><span class="accent">Zéro</span> blabla.</h2>
+        <p class="lede reveal reveal-2">Une méthode rodée sur huit ans. Mesurable, ajustable, sans dogme. Tu vois tes courbes monter avant de voir le miroir changer.</p>
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="idx"><span class="n">01</span><span>Diagnostic</span></div>
+        <h3>Le bilan.</h3>
+        <p>90 minutes de tests force, mobilité, VO₂, sommeil et stress. On parle aussi de ton agenda — un programme qui ne tient pas dans ta semaine est mort-né.</p>
+        <span class="tick">Jour 1</span>
+      </div>
+      <div class="step reveal reveal-1">
+        <div class="idx"><span class="n">02</span><span>Programmation</span></div>
+        <h3>Sur-mesure.</h3>
+        <p>Tu reçois un cycle de 12 semaines : séances, charges, RPE cibles, repas guides. Pas une trame pour 1000 personnes — une trame pour toi.</p>
+        <span class="tick">Jour 3</span>
+      </div>
+      <div class="step reveal reveal-2">
+        <div class="idx"><span class="n">03</span><span>Suivi</span></div>
+        <h3>Coude à coude.</h3>
+        <p>2 à 4 séances coachées par semaine, audios quotidiens si besoin, ajustements WhatsApp. Tu n'es jamais seul·e devant la barre.</p>
+        <span class="tick">Semaines 1 → 12</span>
+      </div>
+      <div class="step reveal reveal-3">
+        <div class="idx"><span class="n">04</span><span>Résultats</span></div>
+        <h3>Mesure réelle.</h3>
+        <p>Re-test du bilan initial. On compare les chiffres, pas les sensations. Et on construit le cycle suivant — ou tu prends ton autonomie.</p>
+        <span class="tick">Semaine 12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── TESTIMONIALS ───────── -->
+<section class="section testimonials" id="testimonials" data-screen-label="05 Testimonials" data-num="05">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Témoignages — 05</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Des chiffres.<br>Pas des <span class="accent">vibes.</span></h2>
+        <p class="lede reveal reveal-2">Tous les chiffres ci-dessous ont été mesurés — composition corporelle, VO₂, 1RM. Aucun avant/après photoshopé.</p>
+      </div>
+    </div>
+
+    <div class="tcards">
+      <article class="tcard reveal">
+        <div class="img">
+          <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=900&q=80&auto=format" alt="">
+          <div class="ba"><span>Avant 78 kg</span><span class="gain">Après 72 kg</span></div>
+        </div>
+        <div class="body">
+          <div class="stars">★★★★★</div>
+          <q>J'ai pris 8 kg de muscle en gardant ma vie sociale. Max ne m'a jamais demandé de peser mes brocolis.</q>
+          <div class="meta">
+            <div class="who">Julien D.<small>38 ans · Founder</small></div>
+            <div class="result">+8<small>kg muscle</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tcard reveal reveal-1">
+        <div class="img">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80&auto=format" alt="">
+          <div class="ba"><span>VO₂ 38</span><span class="gain">VO₂ 49</span></div>
+        </div>
+        <div class="body">
+          <div class="stars">★★★★★</div>
+          <q>Je voulais courir un semi sous 1h45. Je l'ai fini en 1h41 avec encore du jus à l'arrivée.</q>
+          <div class="meta">
+            <div class="who">Inès L.<small>34 ans · Avocate</small></div>
+            <div class="result">+11<small>vo₂ max</small></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="tcard reveal reveal-2">
+        <div class="img">
+          <img src="https://images.unsplash.com/photo-1532384748853-8f54a8f476e2?w=900&q=80&auto=format" alt="">
+          <div class="ba"><span>SBD 320</span><span class="gain">SBD 465</span></div>
+        </div>
+        <div class="body">
+          <div class="stars">★★★★★</div>
+          <q>Plus mal au dos. Plus de café à 16h pour tenir. Mon dos a 35 ans, je n'en avais plus l'impression depuis 10 ans.</q>
+          <div class="meta">
+            <div class="who">Antoine R.<small>42 ans · Directeur fi.</small></div>
+            <div class="result">+145<small>kg force totale</small></div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="reviews-bar reveal reveal-3">
+      <span class="g"><span class="x">G</span><span class="w">o</span><span class="y">o</span><span class="x">g</span><span class="z">l</span><span class="w">e</span></span>
+      <span class="score">4.9</span>
+      <span class="stars">★★★★★</span>
+      <span class="count">basé sur 87 avis</span>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── PRICING ───────── -->
+<section class="section pricing" id="pricing" data-screen-label="06 Pricing" data-num="06">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>Tarifs — 06</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Trois portes<br><span class="accent">d'entrée.</span></h2>
+        <p class="lede reveal reveal-2">Tous les tarifs sont nets, hors abonnement sportif et sans engagement. La séance découverte est offerte — tu pars avec ton bilan, même si tu ne donnes pas suite.</p>
+      </div>
+    </div>
+
+    <div class="tiers">
+      <div class="tier reveal">
+        <span class="tname">01 — Discovery</span>
+        <h3>Séance unique</h3>
+        <div class="price-num"><span class="cur">€</span>120<small>/ séance · 1h30</small></div>
+        <p class="tdesc">Pour tester la méthode, le feeling, ou caler une séance avant une compèt'.</p>
+        <ul class="feat">
+          <li>Bilan rapide force + mobilité</li>
+          <li>Séance coachée 1h30</li>
+          <li>Plan d'action 7 jours</li>
+          <li class="off">Suivi entre séances</li>
+          <li class="off">Programme 12 semaines</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Réserver <span class="arrow">→</span></a>
+      </div>
+
+      <div class="tier featured reveal reveal-1">
+        <span class="badge">★ Le plus choisi</span>
+        <span class="tname">02 — Performance</span>
+        <h3>Pack 10 séances</h3>
+        <div class="price-num"><span class="cur">€</span>980<small>· soit 98 € / séance</small></div>
+        <p class="tdesc">Le bon volume pour voir des résultats mesurables et installer les bonnes habitudes.</p>
+        <ul class="feat">
+          <li>Bilan complet 90 min</li>
+          <li>10 séances coachées 1h30</li>
+          <li>Programme nutrition guide</li>
+          <li>Suivi WhatsApp illimité</li>
+          <li>Re-test bilan à la fin</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Commencer <span class="arrow">→</span></a>
+      </div>
+
+      <div class="tier reveal reveal-2">
+        <span class="tname">03 — Inner Circle</span>
+        <h3>Coaching mensuel</h3>
+        <div class="price-num"><span class="cur">€</span>1 490<small>/ mois · illimité</small></div>
+        <p class="tdesc">L'option premium — séances illimitées, accès direct, programmation continue.</p>
+        <ul class="feat">
+          <li>Séances coachées illimitées</li>
+          <li>Programmation hebdo sur-mesure</li>
+          <li>Suivi nutrition + sommeil</li>
+          <li>Audios + vidéos quotidiens</li>
+          <li>Place réservée 6 mois</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Postuler <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── FAQ ───────── -->
+<section class="section faq" id="faq" data-screen-label="07 FAQ" data-num="07">
+  <div class="wrap">
+    <div class="section-hd">
+      <div class="eyebrow reveal"><span class="dot"></span>FAQ — 07</div>
+      <div class="row">
+        <h2 class="section-title reveal reveal-1">Les vraies<br><span class="accent">questions.</span></h2>
+        <p class="lede reveal reveal-2">Sept questions qui reviennent à chaque appel découverte. Si la tienne n'est pas là, écris-moi — je réponds sous 4 h.</p>
+      </div>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item open">
+        <button class="faq-q">Où ont lieu les séances ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Trois options : à ton domicile dans Paris intra-muros, en studio privatif (Paris 8e, près de Saint-Augustin), ou en visio. Pour les programmes Mobility et Transformation, la visio fonctionne très bien — j'ai des clients à Lyon, Genève et Londres en suivi 100% distance.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Faut-il du matériel chez soi ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Idéalement un tapis et deux haltères ajustables. Mais on commence souvent à zéro matos — je te conseille des achats au fil du programme, jamais 800 € le premier mois.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Je débute totalement, c'est pour moi ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Oui. La moitié de mes clients n'avait jamais soulevé une barre avant. La méthode est progressive et tout est mesuré — tu commences exactement à ton niveau, pas à celui de la salle.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Quelle fréquence sur une semaine ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Entre 2 et 5 séances selon le programme. Le minimum viable pour des résultats mesurables est 3 séances/semaine pendant 12 semaines. La régularité bat l'intensité, toujours.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Puis-je résilier en cours de pack ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Oui, sans frais et sans justification. Les séances non utilisées sont remboursées au prorata, ou créditées pour un proche. Aucun engagement caché.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Tu fais de la nutrition ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">Je guide la nutrition (apports, timing, qualité) dans le cadre du sport. Pour les pathologies ou les régimes médicaux, je travaille en binôme avec une diététicienne diplômée — partenariat sans surcoût.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Et si je n'aime pas la première séance ?<span class="plus"></span></button>
+        <div class="faq-a"><div class="inner">La séance découverte est offerte, et le pack 10 séances bénéficie d'un satisfait-ou-remboursé sur les 14 premiers jours. Si on ne s'entend pas, autant le savoir vite.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── CONTACT ───────── -->
+<section class="contact" id="contact" data-screen-label="08 Contact">
+  <div class="contact-bg">
+    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=2400&q=80&auto=format" alt="">
+  </div>
+  <div class="wrap">
+    <div class="eyebrow reveal"><span class="dot"></span>On commence — 08</div>
+    <h2 class="section-title reveal reveal-1">Prêt·e à<br><span class="accent">commencer</span> ?</h2>
+    <p class="lede reveal reveal-2">Remplis ce formulaire ou réserve directement ta séance découverte (gratuite, 60 minutes, sans engagement). Je te rappelle dans les 4 heures ouvrées.</p>
+
+    <form class="form reveal reveal-3" id="contactForm" novalidate>
+      <div class="field">
+        <label>Prénom <span class="req">*</span></label>
+        <input type="text" name="firstname" required placeholder="Camille">
+      </div>
+      <div class="field">
+        <label>Email <span class="req">*</span></label>
+        <input type="email" name="email" required placeholder="camille@exemple.fr">
+      </div>
+      <div class="field">
+        <label>Téléphone</label>
+        <input type="tel" name="phone" placeholder="06 ··· ·· ·· ··">
+      </div>
+      <div class="field">
+        <label>Objectif principal <span class="req">*</span></label>
+        <select name="goal" required>
+          <option value="">Choisis un programme…</option>
+          <option>Performance — préparation sportive</option>
+          <option>Transformation — perte de poids</option>
+          <option>Strength — prise de force / masse</option>
+          <option>Mobility — mobilité & posture</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label>Un mot sur toi (facultatif)</label>
+        <textarea name="msg" placeholder="Où tu en es, ce que tu cherches, tes contraintes d'agenda…"></textarea>
+      </div>
+
+      <div class="form-foot">
+        <p class="legal">En cliquant, tu acceptes d'être recontacté·e par mail / téléphone. Tes infos restent privées — <a href="#">politique de confidentialité</a>.</p>
+        <button type="submit" class="btn btn-primary">Envoyer ma demande <span class="arrow">→</span></button>
+      </div>
+    </form>
+
+    <div class="contact-aside reveal reveal-4">
+      <div class="cinfo"><div class="lab">Téléphone</div><div class="val"><a href="tel:+33612345678">+33 6 12 34 56 78</a></div></div>
+      <div class="cinfo"><div class="lab">Email</div><div class="val"><a href="mailto:hello@maxtorres.fr">hello@maxtorres.fr</a></div></div>
+      <div class="cinfo"><div class="lab">Studio</div><div class="val">14 rue de la Pépinière, Paris 8</div></div>
+      <div class="cinfo"><div class="lab">Réservation directe</div><div class="val"><a href="#">Calendly →</a></div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">✓ Demande envoyée — réponse sous 4 h</div>
+</section>
+
+<!-- ───────── FOOTER ───────── -->
+<footer class="footer">
+  <div class="wrap">
+    <h2 class="footer-big">Max&nbsp;Torres<span class="accent">.</span></h2>
+    <div class="footer-grid">
+      <div>
+        <h4>Studio</h4>
+        <p style="color:var(--fg-soft);font-size:14px;line-height:1.6;margin:0">14 rue de la Pépinière<br>75008 Paris<br>Métro Saint-Augustin</p>
+      </div>
+      <div>
+        <h4>Navigation</h4>
+        <ul><li><a href="#about">À propos</a></li><li><a href="#programs">Programmes</a></li><li><a href="#method">Méthode</a></li><li><a href="#pricing">Tarifs</a></li></ul>
+      </div>
+      <div>
+        <h4>Légal</h4>
+        <ul><li><a href="#">Mentions légales</a></li><li><a href="#">CGV</a></li><li><a href="#">Politique de confidentialité</a></li></ul>
+      </div>
+      <div>
+        <h4>Suivre</h4>
+        <ul><li><a href="#">Instagram</a></li><li><a href="#">YouTube</a></li><li><a href="#">Strava</a></li></ul>
+      </div>
+    </div>
+    <div class="bot">
+      <span>© 2026 Max Torres — All rights reserved.</span>
+      <span>Conçu à Paris · Hébergé en France</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ───────── Vanilla JS — interactions ───────── -->
+<script>
+// nav background on scroll
+const nav = document.getElementById('nav');
+const scrollBar = document.getElementById('scrollBar');
+const onScroll = () => {
+  nav.classList.toggle('scrolled', window.scrollY > 30);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (window.scrollY / Math.max(1, max) * 100) + '%';
+};
+onScroll();
+window.addEventListener('scroll', onScroll, {passive:true});
+
+// ─── Custom cursor with damped ring ───
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let rx = mx, ry = my;
+window.addEventListener('mousemove', (e) => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.transform = `translate(${mx}px, ${my}px) translate(-50%,-50%)`;
+});
+function tickCursor(){
+  rx += (mx - rx) * 0.18;
+  ry += (my - ry) * 0.18;
+  ring.style.transform = `translate(${rx}px, ${ry}px) translate(-50%,-50%)`;
+  requestAnimationFrame(tickCursor);
+}
+tickCursor();
+const hoverables = 'a, button, .program, .tcard, .faq-q, .tier, .sticker, input, select, textarea, [data-hover]';
+document.addEventListener('mouseover', (e) => {
+  if (e.target.closest(hoverables)) cursor.classList.add('hover');
+  if (e.target.matches('input, textarea, select')) cursor.classList.add('text');
+});
+document.addEventListener('mouseout', (e) => {
+  if (e.target.closest(hoverables)) cursor.classList.remove('hover');
+  if (e.target.matches('input, textarea, select')) cursor.classList.remove('text');
+});
+
+// ─── Magnetic buttons ───
+document.querySelectorAll('.magnet').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const r = btn.getBoundingClientRect();
+    const x = e.clientX - r.left - r.width/2;
+    const y = e.clientY - r.top - r.height/2;
+    btn.style.transform = `translate(${x*0.18}px, ${y*0.28}px)`;
+  });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
+});
+
+// ─── Hero mouse-parallax + spotlight ───
+const heroBg = document.getElementById('heroBg');
+const hero = document.querySelector('.hero');
+hero.addEventListener('mousemove', (e) => {
+  const r = hero.getBoundingClientRect();
+  const px = (e.clientX - r.left) / r.width;
+  const py = (e.clientY - r.top) / r.height;
+  hero.style.setProperty('--mx', (px*100) + '%');
+  hero.style.setProperty('--my', (py*100) + '%');
+  heroBg.style.transform = `translate(${(px-.5) * -20}px, ${(py-.5) * -14}px)`;
+});
+
+// ─── Frame counter + clock ───
+const frameEl = document.getElementById('frame');
+const clockEl = document.getElementById('clock');
+let frame = 0;
+setInterval(() => {
+  frame = (frame + 1) % 1000;
+  frameEl.textContent = String(frame).padStart(3, '0');
+}, 1000/24);
+function tickClock(){
+  const d = new Date();
+  const pad = (n) => String(n).padStart(2,'0');
+  clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+}
+tickClock(); setInterval(tickClock, 1000);
+
+// ─── Counter animation ───
+function animateCounter(el){
+  const target = parseFloat(el.dataset.count);
+  const divide = parseFloat(el.dataset.divide || 1);
+  const dur = 1400;
+  const start = performance.now();
+  const easeOut = (t) => 1 - Math.pow(1-t, 3);
+  const step = (now) => {
+    const t = Math.min(1, (now - start) / dur);
+    const val = target * easeOut(t);
+    el.textContent = divide > 1
+      ? (val / divide).toFixed(1)
+      : Math.round(val);
+    if (t < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const counterIo = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      animateCounter(e.target);
+      counterIo.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.4});
+document.querySelectorAll('[data-count]').forEach(el => counterIo.observe(el));
+
+// reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, {rootMargin: '-40px 0px -40px 0px', threshold:0.05});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// FAQ accordion
+document.getElementById('faqList').addEventListener('click', (e) => {
+  const btn = e.target.closest('.faq-q');
+  if (!btn) return;
+  const item = btn.parentElement;
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+});
+
+// smooth-scroll for hash links (offset for sticky nav)
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    const el = document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    const y = el.getBoundingClientRect().top + window.scrollY - 8;
+    window.scrollTo({top:y, behavior:'smooth'});
+  });
+});
+
+// contact form
+const form = document.getElementById('contactForm');
+const toast = document.getElementById('toast');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  // basic validation
+  const fields = form.querySelectorAll('[required]');
+  let ok = true;
+  fields.forEach(f => { if (!f.value.trim()) { f.style.borderBottomColor = 'var(--accent)'; ok = false; } });
+  if (!ok) return;
+  toast.classList.add('on');
+  form.reset();
+  setTimeout(() => toast.classList.remove('on'), 3500);
+});
+</script>
+
+</body>
+</html>
